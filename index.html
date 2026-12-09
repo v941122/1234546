@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>淡水女路互動走讀</title>
+<meta name="claude:search" content="淡水女路互動走讀網站，跟著虛構引路人阿潮走五個站點，認識清末以來淡水女性在婚姻、家務、教育與經濟上的故事。每站有互動任務，答案會整理成走讀筆記，可複製繳交。版面像一本深綠與磚紅色的走讀手冊，右下角有導覽員對話框。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫柔、像博物館的走讀手冊
+   IDEA: 一本可以邊走邊寫的淡水走讀小冊
+   PICTURE: 淡水河口與觀音山的剪影＋引路人阿潮
+   COLOUR and TYPE: 深綠為底、米白紙面、磚紅重點、河藍輔助；思源宋體標題＋思源黑體內文
+   LAYOUT: 頂部導覽、每站一頁（網址 #s1–#s5）、右下角固定導覽員 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#151c1a);--paper:light-dark(#fbfaf6,#1e2724);--ink:light-dark(#22302b,#e8e4da);--soft:light-dark(#5d6a64,#a9b3ad);--green:light-dark(#2c463f,#9cc3b5);--deep:#2c463f;--brick:light-dark(#a65d45,#e39a7f);--river:light-dark(#3f6f96,#8fb8da);--line:light-dark(#d8d3c8,#34403b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+button.main{background:var(--deep);color:#f3f0ea;border-color:var(--deep)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#f3f0ea}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;color:#f3f0ea;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#e6e1d6;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+nav a[aria-current=page]{background:#f3f0ea;color:var(--deep)}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#home">山海之間藏著她的名字</a>
+  <nav id="nav">
+    <a href="#home">首頁</a><a href="#guide">認識阿潮</a><a href="#map">路線地圖</a>
+    <a href="#s1">一</a><a href="#s2">二</a><a href="#s3">三</a><a href="#s4">四</a><a href="#s5">五</a>
+    <a href="#notes">我的筆記</a><a href="#sources">出處</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--deep);color:#f3f0ea;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(34px,6vw,52px);color:#f3f0ea}
+.hero p{color:#dcd6c8;max-width:34em}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.t-fact{background:light-dark(#e2ecf4,#203646);color:var(--river)}.t-say{background:light-dark(#f6e4dc,#43261c);color:var(--brick)}.t-check{background:light-dark(#f3ecc9,#3e3816);color:light-dark(#6d5c09,#e3d27a)}.t-eco{background:light-dark(#dfeee3,#1f3a29);color:light-dark(#2f6b45,#9fd4b1)}.t-gender{background:light-dark(#ece3f1,#33263d);color:light-dark(#6b4685,#d1b3e6)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin:0 0 20px}
+.err{color:var(--brick);font-size:14px;min-height:1.4em;margin:6px 0 0}
+textarea{width:100%;min-height:88px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin:12px 0}
+.opt{text-align:left;border-color:var(--line);color:var(--ink);background:var(--bg);padding:12px 14px}
+.opt[aria-pressed=true]{border-color:var(--brick);background:light-dark(#f6e4dc,#43261c)}
+.photo{border:2px dashed var(--line);border-radius:12px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--soft);padding:16px;font-size:14px;background:repeating-linear-gradient(45deg,transparent 0 12px,light-dark(#efebe2,#1b2320) 12px 24px)}
+figure{margin:0 0 16px}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.reveal{border-left:4px solid var(--brick);padding:10px 14px;margin-top:14px;background:var(--bg);border-radius:0 10px 10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.st-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.st-no{font-family:"Noto Serif TC",serif;font-size:clamp(40px,8vw,64px);color:var(--brick);line-height:1}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.src{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.src a{color:var(--river)}
+</style>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div style="padding-bottom:clamp(24px,4vw,56px)">
+      <p style="margin:0 0 8px;color:#e8b9a6">淡水女路互動走讀・六顏五色</p>
+      <h1>山海之間<br>藏著她的名字</h1>
+      <p>淡水的老街、洋樓與學堂，藏著許多沒被寫進歷史的女性。跟著引路人阿潮走五站，看她們如何在婚姻、家務與有限的選擇裡，學習、創造並活出自己；也一起留意這片山海的樹、河與生物。</p>
+      <div class="row"><button class="main" onclick="location.hash='#guide'">認識阿潮，出發</button><button style="color:#f3f0ea;border-color:#f3f0ea" onclick="location.hash='#map'">看路線地圖</button></div>
+    </div>
+    <svg class="scene" viewBox="0 0 520 360" role="img" aria-label="淡水河口與觀音山的剪影">
+      <circle cx="400" cy="90" r="38" fill="#e8b9a6" opacity=".85"/>
+      <path d="M0 250 Q90 120 190 180 Q260 90 330 150 Q420 60 520 170 L520 360 L0 360Z" fill="#3c5c53"/>
+      <path d="M0 270 Q130 200 260 240 Q390 200 520 236 L520 360 L0 360Z" fill="#4a7fa8"/>
+      <g stroke="#cfe0ee" stroke-width="3" fill="none" opacity=".7"><path d="M40 300 q30 -8 60 0"/><path d="M200 320 q30 -8 60 0"/><path d="M360 296 q30 -8 60 0"/></g>
+      <path d="M0 330 Q260 300 520 330 L520 360 L0 360Z" fill="#22382f"/>
+    </svg>
+    <p style="font-size:13px;color:#cfd8d3;margin:4px 0 8px;text-align:right">主視覺插圖：AI 生成</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="card">
+      <h2 style="font-size:24px">出發前，先表態</h2>
+      <p>你覺得一百多年前的淡水女孩，人生最大的限制是什麼？</p>
+      <div class="opts" data-group="stance">
+        <button class="opt" aria-pressed="false">不能自己決定嫁給誰</button>
+        <button class="opt" aria-pressed="false">沒有機會讀書</button>
+        <button class="opt" aria-pressed="false">每天被家務綁住</button>
+        <button class="opt" aria-pressed="false">不能自己賺錢</button>
+      </div>
+      <textarea id="stance-why" placeholder="我會這樣選，是因為……"></textarea>
+      <p class="err" id="stance-err"></p>
+      <button class="main" onclick="saveStance()">存進我的筆記</button>
+      <p id="stance-ok" class="src"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-guide"><div class="band"><div class="wrap two">
+  <div>
+    <h1 style="font-size:clamp(32px,5vw,44px)">引路人・阿潮</h1>
+    <p><span class="tag t-say">虛構角色</span>清末淡水女孩，16 歲。從小跟著阿母在淡水河邊洗衣，女學堂開辦後走進學堂讀書。</p>
+    <p><b>個性：</b>好奇、直率、愛發問；說話輕快，常反問「如果是你呢？」<br><b>代表物件：</b>搗衣棒與課本</p>
+    <div class="card"><span class="tag t-say">阿潮說</span>「我是阿潮，在淡水河邊洗衣長大，後來走進女學堂。跟我走五站，去找那些沒被寫進歷史的她們吧！」</div>
+    <p class="src">網站以 <span class="tag t-fact">史實</span>標示有出處的內容、<span class="tag t-say">阿潮說</span>標示虛構角色的台詞、<span class="tag t-check">待查證</span>標示還沒找到可靠出處的說法。</p>
+    <button class="main" onclick="location.hash='#map'">看路線地圖</button>
+  </div>
+  <figure><div id="big-achao"></div><figcaption>引路人阿潮角色概念圖（AI 生成）</figcaption></figure>
+</div></div></section>
+
+<style>
+.route{list-style:none;padding:0;margin:0;position:relative}
+.route::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dotted var(--river)}
+.route li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;margin-bottom:14px}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--deep);color:#f3f0ea;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:22px;z-index:1}
+.route a{display:block;text-decoration:none;color:inherit}
+.route a:hover h3{color:var(--brick)}
+</style>
+<section class="view" id="v-map"><div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,5vw,44px)">路線地圖</h1>
+  <p class="src">建議上午 09:30 從淡水老街出發，約 12:10 結束。阿給店約 14:00 前就會賣完。</p>
+  <ol class="route" id="route"></ol>
+  <div class="photo" style="min-height:220px">路線地圖待放：建議用自繪或標註過的地圖截圖，並在圖說寫明地圖來源</div>
+</div></div></section>
+
+<section class="view" id="v-station"><div class="band"><div class="wrap" id="station"></div></div></section>
+
+<section class="view" id="v-notes"><div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,5vw,44px)">我的走讀筆記</h1>
+  <div class="card">
+    <span class="tag t-say">阿潮說</span>「從一場婚姻、一桶衣服、一間學堂、一道小吃到一件作品，她們都在有限的選擇裡留下了自己的名字。謝謝你陪我走完。」
+  </div>
+  <div class="card">
+    <h2 style="font-size:22px">最後反思</h2>
+    <label for="r1">一、出發前，你覺得過去的女性過著什麼樣的生活？走完五站後，你的想法改變了什麼？</label>
+    <textarea id="r1"></textarea>
+    <label for="r2" style="display:block;margin-top:12px">二、走讀時看到的河、樹與生物，哪一個最讓你在意？你會提出哪一項關懷淡水的行動？</label>
+    <textarea id="r2"></textarea>
+    <p class="err" id="notes-err"></p>
+    <button class="main" onclick="compile()">整理我的走讀筆記</button>
+  </div>
+  <div class="card" id="out-card" hidden>
+    <h2 style="font-size:22px">筆記全文</h2>
+    <pre id="out" style="white-space:pre-wrap;font:inherit;margin:0"></pre>
+    <div class="row"><button class="main" onclick="copyAll()">複製全文</button><button onclick="askClear()">清除全部筆記</button></div>
+    <p id="copy-msg" class="src"></p>
+    <div id="clear-box" hidden class="reveal">確定要清除所有筆記嗎？清除後無法復原。<div class="row"><button onclick="doClear()">確定清除</button><button onclick="clearBox.hidden=true">取消</button></div></div>
+  </div>
+  <p class="src">你的筆記只存在這台裝置的瀏覽器裡，沒有傳給老師，也沒有上傳到網路。換裝置或清除瀏覽紀錄後就會消失，請記得按「複製全文」，貼到老師指定的地方繳交。</p>
+</div></div></section>
+
+<section class="view" id="v-sources"><div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,5vw,44px)">出處與圖片授權</h1>
+  <div id="src-list"></div>
+  <div class="card"><h2 style="font-size:20px">圖片</h2><p>首頁主視覺插圖（淡水河口與觀音山）、阿潮角色圖：AI 生成。現場照片：小組自攝；店內照片已徵得店家同意（待補同意日期與同意人）。</p></div>
+</div></div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#cfd8d3;font-size:14px;padding:24px max(5vw,16px) 110px}
+#guide-btn{position:fixed;right:16px;bottom:16px;z-index:30;width:76px;height:76px;padding:0;border-radius:50%;background:#e8dcc4;border:3px solid var(--deep);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#bubble{position:fixed;right:16px;bottom:104px;z-index:30;width:min(340px,calc(100vw - 32px));background:var(--paper);border:2px solid var(--deep);border-radius:16px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+#bubble[hidden]{display:none}
+#bubble p{margin:0 0 10px}
+.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+</style>
+<footer>淡水女路互動走讀｜六顏五色：高潔臻、陳綉蓁、鍾鎛澤、陳怡儒、沈惲翔、薛豪羣｜課程：未來學習與人工智慧｜參考網站：換個位置看二戰</footer>
+
+<div id="bubble" hidden role="dialog" aria-label="阿潮的話">
+  <p style="font-weight:700;color:var(--brick)">阿潮</p>
+  <p id="bubble-text"></p>
+  <div class="row" style="margin-top:0"><button class="main" id="bubble-next">帶我走</button><button onclick="bubble.hidden=true">先不用</button></div>
+</div>
+<button id="guide-btn" class="bob" aria-label="和阿潮說話"></button>
+
+<script>
+{
+/* ---------- 阿潮圖像（AI 生成概念圖） ---------- */
+const ACHAO_FACE='<svg viewBox="160 60 80 80" width="100%" height="100%" aria-hidden="true"><rect x="160" y="60" width="80" height="80" fill="#e8dcc4"/><path d="M168 140 Q200 120 232 140" fill="#4a7fa8"/><circle cx="200" cy="112" r="22" fill="#f2cfa8"/><circle cx="200" cy="82" r="10" fill="#2a2522"/><path d="M177 116 Q175 88 200 87 Q225 88 223 116 Q217 98 200 96 Q183 98 177 116Z" fill="#2a2522"/><circle cx="212" cy="79" r="3.5" fill="#c4553b"/><circle cx="192" cy="114" r="2.4" fill="#2a2522"/><circle cx="208" cy="114" r="2.4" fill="#2a2522"/><path d="M195 122 Q200 126 205 122" stroke="#8a4a3a" stroke-width="1.6" fill="none"/></svg>';
+const ACHAO_FULL='<svg viewBox="60 60 280 340" style="width:100%;max-width:320px;display:block;margin:auto;border-radius:14px;background:#e8e6df" role="img" aria-label="阿潮：梳髮髻、穿藍色大襟衫，拿搗衣棒和課本"><ellipse cx="200" cy="372" rx="72" ry="8" fill="#000" opacity=".12"/><rect x="174" y="300" width="22" height="64" rx="4" fill="#2d3b4a"/><rect x="204" y="300" width="22" height="64" rx="4" fill="#2d3b4a"/><ellipse cx="184" cy="366" rx="15" ry="6" fill="#222"/><ellipse cx="216" cy="366" rx="15" ry="6" fill="#222"/><path d="M150 312 L162 205 Q200 190 238 205 L250 312Z" fill="#4a7fa8"/><path d="M152 304 L248 304" stroke="#e8d9b5" stroke-width="4"/><path d="M196 200 Q216 228 236 238" stroke="#e8d9b5" stroke-width="4" fill="none"/><rect x="136" y="236" width="9" height="86" rx="4" fill="#a87b4f"/><path d="M162 210 L134 274 L152 282 L176 226Z" fill="#4a7fa8"/><circle cx="142" cy="280" r="9" fill="#f2cfa8"/><path d="M238 210 L262 268 L246 276 L226 226Z" fill="#4a7fa8"/><rect x="240" y="258" width="36" height="44" rx="2" fill="#b5523b"/><circle cx="252" cy="276" r="9" fill="#f2cfa8"/><rect x="192" y="178" width="16" height="20" fill="#f2cfa8"/><circle cx="200" cy="145" r="44" fill="#f2cfa8"/><circle cx="200" cy="90" r="19" fill="#2a2522"/><path d="M156 150 Q150 96 200 93 Q250 96 244 150 Q238 116 200 110 Q162 116 156 150Z" fill="#2a2522"/><path d="M160 132 Q178 110 200 122 Q222 110 240 132 Q230 108 200 102 Q170 108 160 132Z" fill="#2a2522"/><path d="M208 84 L232 80" stroke="#c9a24a" stroke-width="3"/><circle cx="230" cy="80" r="5.5" fill="#c4553b"/><ellipse cx="184" cy="150" rx="4.5" ry="5.5" fill="#2a2522"/><ellipse cx="216" cy="150" rx="4.5" ry="5.5" fill="#2a2522"/><ellipse cx="175" cy="165" rx="7" ry="4" fill="#f0a99a" opacity=".7"/><ellipse cx="225" cy="165" rx="7" ry="4" fill="#f0a99a" opacity=".7"/><path d="M192 170 Q200 177 208 170" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+document.getElementById('guide-btn').innerHTML=ACHAO_FACE;
+document.getElementById('big-achao').innerHTML=ACHAO_FULL;
+
+/* ---------- 筆記儲存（瀏覽器 localStorage，失敗時只存在記憶體） ---------- */
+const KEY='tamsui-women-notes-v1';
+let notes={};
+try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){notes={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}};
+
+/* ---------- 五站內容 ---------- */
+const T=(k,t)=>`<span class="tag t-${k}">${t}</span>`;
+const S=[
+{name:'前清英國領事官邸',sub:'嫁進另一個世界',time:'10:00–10:20',
+ lead:'「結婚以後，女人的名字常常只剩『某某的太太』。你知道馬偕的太太叫什麼名字嗎？」',
+ body:[T('fact','史實')+'張聰明是五股人，原名「蔥仔」，馬偕依台語諧音替她改名為「聰明」。1878 年 5 月 27 日，她與馬偕結婚，育有二女一男。',
+  T('fact','史實')+'紅毛城園區內的前清英國領事官邸於 1891 年落成，是英國領事的住所，紅磚洋樓融合東西方建築特色。',
+  T('say','阿潮說')+'「這棟洋樓是為外國人蓋的。想像一下：一個淡水女孩嫁給外國傳教士，走進的是語言、習慣都不一樣的世界。」',
+  T('gender','性別')+'過去女性的婚姻多由家族安排；張聰明的婚事由她的養祖母陳塔促成，再透過媒人說合。後來她與馬偕在淡水興辦女學，但她的名字常被丈夫的盛名遮住。',
+  T('eco','生態')+'官邸庭園與周邊老樹、綠地是古蹟環境的一部分。觀察植栽與鳥類，不攀折、不踩踏、不亂丟垃圾。'],
+ photo:'官邸外觀照（自攝）',cap:'前清英國領事官邸，1891 年落成的紅磚洋樓（自攝）',
+ task:{type:'pick',q:'如果你是張聰明，結婚後哪一項改變對你最大？選一張卡片，再寫下一句理由。',
+  opts:['要學新的語言與生活習慣','離開原本的家人','名字被改掉','要一起扛起興學的工作'],
+  fb:[T('say','阿潮說')+'「嫁給外國人，等於住進另一個世界。」',T('say','阿潮說')+'「離開熟悉的家，連想念都要自己吞下去。」',T('fact','史實')+'她原名「蔥仔」，馬偕依台語諧音改為「聰明」。',T('fact','史實')+'她與馬偕在淡水興辦女學，讓女孩有機會讀書。']},
+ refl:'「聰明」這個名字是丈夫替她取的。你覺得一個人的名字由誰決定，代表了什麼？',
+ next:'結了婚的女人，能讀書嗎？跟我去看看馬偕蓋的學堂。'},
+{name:'理學堂大書院',sub:'一扇只為男生打開的門',time:'10:30–10:45',
+ lead:'「這間學堂蓋好的時候，隔壁的阿兄可以進去讀書，我卻只能站在門外看。你猜為什麼？」',
+ body:[T('fact','史實')+'1872 年馬偕來到淡水傳教，以露天教學的方式培養本地人才。1880 年他回加拿大募款，家鄉安大略省牛津郡的報紙《前哨評論》發起募款，共募得加幣 6,215 元。',
+  T('fact','史實')+'1881 年馬偕重返淡水，親手規劃、監工興建校舍，1882 年 7 月 26 日竣工，取名「理學堂大書院」。落成典禮由英國領事主持，約有一千五百多人參加。為感謝家鄉的捐助，英文取名 Oxford College，所以又叫牛津學堂。',
+  T('fact','史實')+'建築由馬偕親自設計，均衡對稱、坐北朝南，屋脊上立著八座小塔代替十字架。清水磚與閩南瓦從廈門運來，三合土用蒸熟的糯米加石灰與糖漿搗製而成。今天位於真理大學校園內，是國定古蹟。',
+  T('fact','史實')+'1884 年，馬偕就在牛津學堂的東側創設淡水女學堂。同年 10 月清法戰爭期間，砲彈曾波及牛津學堂，學校一度停課。',
+  T('gender','性別')+T('check','待查證')+'理學堂早期的學生都是男性（維基百科附的師生合影中也都是男性），這讓馬偕開始注意到女性受教權；兩年後，他在理學堂東側開辦淡水女學堂。',
+  T('eco','生態')+'小紅磚外刷上油漆以防風雨。觀察建築如何回應淡水潮濕多雨、風大的環境，想想永續建築與環境友善的關係。'],
+ photo:'理學堂大書院外觀照（自攝）',cap:'理學堂大書院，1882 年竣工，今為國定古蹟（自攝）',
+ task:{type:'tags',q:'建築尋寶：理學堂的哪些地方在對付淡水的雨和風？勾選你找到的線索，再想像自己是當時站在門外的女孩，寫一句想對馬偕說的話。',
+  ph:'如果我是站在門外的女孩，我想對馬偕說……',opts:['屋脊上的小塔','刷了油漆的小紅磚','閩南瓦屋頂','對稱的門窗'],
+  fb:T('fact','史實')+'小紅磚外刷油漆以防風雨，三合土用蒸熟的糯米、石灰與糖漿搗製。'+T('say','阿潮說')+'「這扇門當時沒有為我打開，但下一站，就有一扇了。」'},
+ refl:'同樣住在淡水，為什麼有人能進學堂、有人只能站在門外？今天還有哪些「門」只對某些人打開？',
+ next:'兩年後，就在東邊隔壁，終於有一間學堂為女孩開門了。走，去女學堂！'},
+{name:'淡水女學堂',sub:'第一次寫下自己的名字',time:'10:55–11:05',
+ lead:'「一百多年前，女孩讀書是會被鄰居說閒話的事。如果你只能選一門課，你會選什麼？」',
+ body:[T('fact','史實')+'1884 年，馬偕在理學堂大書院東側創設淡水女學堂，是臺灣第一所女子學校。',
+  T('fact','史實')+'學校不收學雜費，還免費供應食宿；早期學生多是宜蘭的平埔族女子，漢人家庭較少送女兒來讀。',
+  T('check','待查證')+'女學堂上什麼課，說法不一致：有資料說以聖經與教義為主，也教中文與羅馬拼音閱讀；維基百科〈牛津學堂〉則寫兩校課程除聖經外，還有歷史、倫理、天文、地理、植物、醫學理念、體操、音樂等。',
+  T('fact','史實')+'今日淡江中學校園內，仍保留當年「淡水女學校」的中英文落款。女學堂目前無法入內參觀。',
+  T('gender','性別')+'能夠受教育，是女性生活與選擇的轉折點。臺灣第一位女醫師蔡阿信（1899–1990）於 1921 年從東京女子醫學專門學校畢業，1925 年在臺中開設自己的醫院。',
+  T('eco','生態')+'女學堂周邊綠意盎然。保持安靜、不採摘花草、不影響校園與居民。'],
+ photo:'女學堂外觀照（自攝）',cap:'淡水女學堂外觀（自攝）',
+ task:{type:'pick',q:'你是一百多年前的女學生，只能選一門課。你會選哪一門？學了以後，生活會怎麼改變？',
+  opts:['讀書寫字','算術','醫學','地理','音樂'],
+  fb:Array(5).fill(T('check','待查證')+'當時女學堂的課程說法不一：有資料說以聖經與教義為主；維基百科則寫兩校還教歷史、地理、天文、植物、醫學理念、體操、音樂等。'+T('say','阿潮說')+'「你選的課，當時的女學生學得到嗎？說法還不一致，換你去查查看！」')},
+ refl:'今天的你，有哪些課是「理所當然可以選」的？如果其中一門被拿走，你的人生會有什麼不同？',
+ next:'讀了書，女人能做的事就變多了。下一站，去看一位女性怎麼用一道小吃撐起一家店。'},
+{name:'老牌阿給創始店',sub:'一道小吃，一份事業',time:'11:15–11:40',
+ lead:'「這家店在我那個年代還沒出現喔！聽說是一位阿姨發明的，我們去嚐嚐。」',
+ body:[T('fact','史實')+'阿給是淡水特色小吃：油豆腐裡塞入冬粉，再用魚漿封口，淋上醬汁。名稱來自日語的油豆腐「油揚げ（あげ）」。',
+  T('fact','史實')+'據報導，1965 年楊鄭錦文女士在真理街開始製作販賣阿給；老牌阿給至今仍在真理街營業。營業時間約 05:00–14:00，賣完就打烊。',
+  T('gender','性別')+'在多數女性被期待待在家裡的年代，她用自己的手藝創造出一道小吃與一份事業。',
+  T('eco','生態')+'外帶自備餐具與購物袋、點餐量力而為、不浪費食物，並做好垃圾分類。'],
+ photo:'阿給照片（自攝，需店家同意）',cap:'老牌阿給的阿給（自攝）',
+ task:{type:'order',q:'一道小吃，怎麼變成一份事業？用上下按鈕排出你認為的順序。',
+  opts:['想到點子','在家試做','擺攤開賣','客人一再回來','成為地方特色'],
+  fb:T('say','阿潮說')+'「順序沒有標準答案，重要的是她真的動手做了。」'},
+ refl:'如果你要用自己擅長的一件事開創一份事業，那會是什麼？你會遇到哪些困難？',
+ next:'吃飽了嗎？最後一站，去看看今天的女性怎麼用雙手創作。'},
+{name:'森鹿手作店',sub:'用雙手做出自己的作品',time:'11:55–12:10',
+ lead:'「我的手以前只拿搗衣棒，後來拿起了筆。今天的女生，用雙手可以做出什麼呢？」',
+ body:[T('check','待田調補充')+'依企劃書，森鹿手作店由老闆娘帶領團隊製作手作作品。店家故事、作品類型與材質，請以小組訪談內容為準，並取得店家同意後刊出。',
+  T('gender','性別')+'從過去被困在柴米油鹽，到今天能以創作為業，女性的雙手不再只用來做家務。',
+  T('eco','生態')+'觀察哪些作品使用了環保材質，或與自然生態有關。本站不強制購買，請小心不要碰壞作品。'],
+ photo:'森鹿手作店店面照（自攝，需店家同意）',cap:'森鹿手作店（自攝）',
+ task:{type:'tags',q:'找一件你最喜歡的作品，選出喜歡它的原因，再寫一句話告訴阿潮。',
+  opts:['顏色','材質','背後的故事','實用'],
+  fb:T('say','阿潮說')+'「一百多年前，我連自己的名字都寫不出來；今天的她們，用作品寫下了自己的名字。」'},
+ refl:'張聰明的名字是別人取的；今天的你，想用什麼方式留下自己的名字？',
+ next:'五站都走完了！去「我的走讀筆記」看看你一路寫下的答案吧。'}];
+
+const SRC=[
+ ['第一站',['臺北市教育局〈馬偕（George Leslie Mackay）〉','https://tmrc.tiec.tp.edu.tw/resfle/upload/RSR20200610152107H9Q/馬偕(George Leslie Mackay).pdf'],['Danshui History〈Minnie Mackay part 2〉（個人部落格，待以書籍核對）','https://danshuihistory.blogspot.hk/2014/09/minnie-mackay-part-2.html'],['Taiwan News 淡水女路報導','https://www.taiwannews.com.tw/zh/news/4408468'],['文化部〈淡水紅毛城及其周遭歷史建築群〉','https://www.moc.gov.tw/EN/information_130_75061.html']],
+ ['第二站',['台灣觀光資訊網〈理學堂大書院（牛津學堂）〉','https://www.taiwan.net.tw/m1.aspx?id=R49&sNo=0001016'],['維基百科〈牛津學堂〉（待以書籍核對）','https://zh.wikipedia.org/wiki/牛津學堂'],['Taiwan News 淡水女路報導','https://www.taiwannews.com.tw/zh/news/4408468'],['Lonely Planet〈Oxford College〉（開放時間參考）','https://www.lonelyplanet.fr/poi/taiwan-taipeitaiwancg-oxford-college']],
+ ['第三站',['國立政治大學學術集成，單一性別學校研究','https://ah.lib.nccu.edu.tw/bitstream/140.119/130822/1/39.pdf'],['教育雲，長老教會在臺教育事業','https://market.cloud.edu.tw/resources/web/1658430'],['天下雜誌〈馬偕腳蹤巡禮八景〉','https://www.cw.com.tw/article/5116374'],['Wikipedia〈Tsai Ah-hsin〉','https://en.wikipedia.org/wiki/Tsai_Ah-hsin'],['維基百科〈牛津學堂〉（待以書籍核對）','https://zh.wikipedia.org/wiki/牛津學堂']],
+ ['第四站',['Wikipedia〈A-gei〉（引《臺灣大百科全書》）','https://en.wikipedia.org/wiki/A-gei'],['TVBS 食尚玩家 老牌阿給介紹','https://supertaste.tvbs.com.tw/food/317913'],['基隆 hihi 導覽〈基隆豆干包 vs 淡水阿給〉','https://keelunghihi.com.tw/82695']],
+ ['第五站',['小組田野調查訪談紀錄（待補）','']]];
+
+/* ---------- 路線地圖與出處 ---------- */
+document.getElementById('route').innerHTML=S.map((s,i)=>`<li><span class="dot">${i+1}</span><a href="#s${i+1}"><h3 style="margin:6px 0 2px;font-size:20px">${s.name}</h3><span class="src">${s.time}　${s.sub}${s.rain?'　（雨天取消）':''}</span></a></li>`).join('');
+document.getElementById('src-list').innerHTML=SRC.map(([h,...l])=>`<div class="card"><h2 style="font-size:20px">${h}</h2><ul class="src">${l.map(([t,u])=>`<li>${u?`<a href="${u}">${t}</a>`:t}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- 選項按鈕（單選／多選） ---------- */
+function bindOpts(root,multi){
+  root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(!multi)root.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'&&multi?'false':'true');
+  });
+}
+bindOpts(document.querySelector('[data-group=stance]'),false);
+const picked=root=>[...root.querySelectorAll('.opt[aria-pressed=true]')].map(b=>b.textContent);
+window.saveStance=()=>{
+  const g=document.querySelector('[data-group=stance]'),p=picked(g),w=document.getElementById('stance-why').value.trim(),e=document.getElementById('stance-err');
+  if(!p.length){e.textContent='請先選一個選項';return}
+  if(!w){e.textContent='請寫下你的理由';return}
+  e.textContent='';notes.stance=p[0]+'：'+w;save();
+  document.getElementById('stance-ok').textContent='已存進「我的筆記」。按右下角的阿潮，就可以出發。';
+};
+
+/* ---------- 站點頁面 ---------- */
+function taskHTML(t){
+  if(t.type==='pick'||t.type==='tags')return `<div class="opts" id="opts">${t.opts.map(o=>`<button class="opt" aria-pressed="false">${o}</button>`).join('')}</div><textarea id="ans" placeholder="${t.ph||(t.type==='tags'?'我喜歡這件作品，因為……':'我選這個，因為……')}"></textarea>`;
+  if(t.type==='order')return `<ol id="order" style="padding-left:1.4em">${t.opts.map(o=>`<li style="margin:6px 0"><span>${o}</span> <button class="up" aria-label="往上移" style="min-height:36px;padding:2px 10px">↑</button> <button class="down" aria-label="往下移" style="min-height:36px;padding:2px 10px">↓</button></li>`).join('')}</ol>`;
+  if(t.type==='listen')return `<p style="font-size:36px;font-family:'Noto Serif TC',serif;margin:6px 0" id="clock">3:00</p><div class="row" style="margin-top:0"><button id="start">開始靜聽</button><button id="skip">雨天／線上：跳過計時</button></div><div id="ears" hidden>${[1,2,3].map(n=>`<label style="display:block;margin-top:10px">我聽到的聲音 ${n}<input type="text" class="ear"></label>`).join('')}</div>`;
+}
+let timer=null;
+function renderStation(i){
+  const s=S[i],t=s.task,el=document.getElementById('station');
+  el.innerHTML=`<div class="st-head"><span class="st-no">0${i+1}</span><div><p class="src" style="margin:0">第${'一二三四五'[i]}站・${s.time}</p><h1 style="font-size:clamp(28px,5vw,42px)">${s.name}——${s.sub}</h1></div></div>
+  <div class="card"><span class="tag t-say">阿潮說</span>${s.lead}</div>
+  <div class="two"><div>${s.body.map(b=>`<p>${b}</p>`).join('')}</div>
+  <figure><div class="photo">照片待放：${s.photo}</div><figcaption>${s.cap}</figcaption></figure></div>
+  <div class="card"><h2 style="font-size:22px">現場任務</h2><p>${t.q}</p>${taskHTML(t)}
+   <p class="err" id="t-err"></p><button class="main" id="t-done">完成任務</button><div id="t-fb"></div></div>
+  <div class="card"><h2 style="font-size:22px">反思</h2><label for="refl">${s.refl}</label><textarea id="refl"></textarea>
+   <p class="err" id="r-err"></p><button id="r-save">存進筆記</button><span class="src" id="r-ok" style="margin-left:10px"></span></div>
+  <div class="row">${i?`<button onclick="location.hash='#s${i}'">← 上一站</button>`:''}<button class="main" onclick="location.hash='${i<4?'#s'+(i+2):'#notes'}'">${i<4?'下一站：'+S[i+1].name+' →':'整理我的走讀筆記 →'}</button></div>`;
+  const key='s'+(i+1),n=notes[key]||{};
+  if(n.refl)el.querySelector('#refl').value=n.refl;
+  const opts=el.querySelector('#opts');if(opts)bindOpts(opts,t.type==='tags');
+  const ord=el.querySelector('#order');
+  if(ord)ord.onclick=e=>{const li=e.target.closest('li');if(!li)return;
+    if(e.target.classList.contains('up')&&li.previousElementSibling)ord.insertBefore(li,li.previousElementSibling);
+    if(e.target.classList.contains('down')&&li.nextElementSibling)ord.insertBefore(li.nextElementSibling,li)};
+  if(t.type==='listen'){
+    const clk=el.querySelector('#clock'),ears=el.querySelector('#ears');let left=180;
+    const show=()=>{ears.hidden=false;clearInterval(timer);clk.textContent='聽完了'};
+    el.querySelector('#start').onclick=()=>{clearInterval(timer);left=180;timer=setInterval(()=>{left--;clk.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)show()},1000)};
+    el.querySelector('#skip').onclick=show;
+  }
+  const err=el.querySelector('#t-err'),fb=el.querySelector('#t-fb');
+  el.querySelector('#t-done').onclick=()=>{
+    let ans='',html='';
+    if(t.type==='pick'||t.type==='tags'){
+      const p=picked(opts),w=el.querySelector('#ans').value.trim();
+      if(!p.length){err.textContent='請先選一個選項';return}
+      if(!w){err.textContent='請寫下一句理由';return}
+      ans=p.join('、')+'：'+w;html=t.type==='pick'?t.fb[t.opts.indexOf(p[0])]:t.fb;
+    }else if(t.type==='order'){ans=[...ord.querySelectorAll('li span')].map(x=>x.textContent).join(' → ');html=t.fb;
+    }else{const e=[...el.querySelectorAll('.ear')].map(x=>x.value.trim()).filter(Boolean);
+      if(el.querySelector('#ears').hidden){err.textContent='請先完成三分鐘靜聽，或按「跳過計時」';return}
+      if(!e.length){err.textContent='請至少寫下一種聲音';return}
+      ans='聽到：'+e.join('、');html=T('say','阿潮說')+'「我們那時候聽到的，是搗衣聲和阿母們的笑聲。」<br>'+T('eco','生態')+'淡水河口住著水筆仔、招潮蟹和小白鷺。離開前，確認沒有留下任何垃圾。'}
+    err.textContent='';notes[key]={...(notes[key]||{}),task:ans};save();
+    fb.innerHTML=`<div class="reveal">${html}<br><span class="src">你的答案已存進「我的筆記」。</span></div>`;
+  };
+  el.querySelector('#r-save').onclick=()=>{const v=el.querySelector('#refl').value.trim(),e=el.querySelector('#r-err');
+    if(!v){e.textContent='請先寫下你的想法';return}e.textContent='';notes[key]={...(notes[key]||{}),refl:v};save();el.querySelector('#r-ok').textContent='已存進筆記'};
+}
+
+/* ---------- 筆記整理 ---------- */
+const clearBox=document.getElementById('clear-box');window.clearBox=clearBox;
+window.compile=()=>{
+  const a=document.getElementById('r1').value.trim(),b=document.getElementById('r2').value.trim(),e=document.getElementById('notes-err');
+  if(!a||!b){e.textContent='請先寫完兩題最後反思';return}
+  e.textContent='';notes.final={a,b};save();
+  const L=['淡水女路互動走讀・我的筆記','','【出發前表態】',notes.stance||'（未填）'];
+  S.forEach((s,i)=>{const n=notes['s'+(i+1)]||{};L.push('',`【第${'一二三四五'[i]}站 ${s.name}】`,'任務：'+(n.task||'（未填）'),'反思：'+(n.refl||'（未填）'))});
+  L.push('','【最後反思】','一、'+a,'二、'+b);
+  document.getElementById('out').textContent=L.join('\n');document.getElementById('out-card').hidden=false;
+};
+window.copyAll=()=>{const m=document.getElementById('copy-msg');
+  navigator.clipboard.writeText(document.getElementById('out').textContent).then(()=>m.textContent='已複製，請貼到老師指定的地方繳交。',()=>m.textContent='無法自動複製，請手動選取上面的文字複製。')};
+window.askClear=()=>clearBox.hidden=false;
+window.doClear=()=>{notes={};save();clearBox.hidden=true;document.getElementById('out-card').hidden=true;['r1','r2'].forEach(id=>document.getElementById(id).value='')};
+
+/* ---------- 頁面切換（網址 #home、#s1…） ---------- */
+const LINES={home:['歡迎！我是阿潮。先在下面表態，再跟我出發吧。','#guide'],guide:['這就是我。準備好了就去看路線。','#map'],map:['第一站在紅毛城園區裡，我們從那裡開始。','#s1'],notes:['把一路上的答案整理起來，記得複製去繳交喔！',''],sources:['每一句史實都可以在這裡找到出處。','#home']};
+const bubble=document.getElementById('bubble');window.bubble=bubble;
+let nextHash='';
+function route(){
+  const h=(location.hash||'#home').slice(1);clearInterval(timer);
+  const m=h.match(/^s([1-5])$/);
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  if(m){renderStation(+m[1]-1);document.getElementById('v-station').classList.add('on')}
+  else (document.getElementById('v-'+h)||document.getElementById('v-home')).classList.add('on');
+  if(h==='notes'&&notes.final){document.getElementById('r1').value=notes.final.a;document.getElementById('r2').value=notes.final.b}
+  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  let line,nx;
+  if(m){const i=+m[1]-1;line=S[i].next;nx=i<4?'#s'+(i+2):'#notes'}else{[line,nx]=LINES[h]||LINES.home}
+  document.getElementById('bubble-text').textContent=line;nextHash=nx;
+  document.getElementById('bubble-next').hidden=!nx;
+  bubble.hidden=true;window.scrollTo(0,0);
+}
+document.getElementById('guide-btn').onclick=()=>{bubble.hidden=!bubble.hidden};
+document.getElementById('bubble-next').onclick=()=>{bubble.hidden=true;if(nextHash)location.hash=nextHash};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
